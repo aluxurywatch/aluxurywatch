@@ -9,15 +9,25 @@ AluxuryWatch is a replica (העתק) watch store in Israel, prices in ILS. **Eve
 - OpenAPI: https://aluxurywatches.com/openapi.json
 - Sandbox: https://aluxurywatches.com/sandbox
 
+## Install
+
+```bash
+brew install aluxurywatch/tap/aluxurywatch            # Homebrew (macOS, Linux)
+npm install -g github:aluxurywatch/aluxurywatch       # npm, straight from the GitHub repository
+npx -y github:aluxurywatch/aluxurywatch info          # run once without installing
+```
+
+Needs Node.js 18 or newer. After installing, the command is `aluxurywatch`.
+
 ## CLI
 
 ```bash
-npx aluxurywatch search "Nautilus blue" --max-price 1500
-npx aluxurywatch list --brand omega --limit 20        # cursor pagination: --cursor <next_cursor>
-npx aluxurywatch product 18703                        # options the buyer must choose + prices
-npx aluxurywatch checkout 18703 --option grade=AAA+ --option box=no --option diameter=40
-npx aluxurywatch info
-npx aluxurywatch ask "Seamaster under 1500"
+aluxurywatch search "Nautilus blue" --max-price 1500
+aluxurywatch list --brand omega --limit 20        # cursor pagination: --cursor <next_cursor>
+aluxurywatch product 18703                        # options the buyer must choose + prices
+aluxurywatch checkout 18703 --option grade=AAA+ --option box=no --option diameter=40
+aluxurywatch info
+aluxurywatch ask "Seamaster under 1500"
 ```
 
 Add `--json` to any command for machine-readable output. `checkout` only builds a link: nothing is ordered or charged until the user pays on the checkout page.
@@ -29,7 +39,7 @@ The store runs a remote MCP server (Streamable HTTP). Clients that only start lo
 ```json
 {
   "mcpServers": {
-    "aluxurywatch": { "command": "npx", "args": ["-y", "aluxurywatch", "mcp"] }
+    "aluxurywatch": { "command": "npx", "args": ["-y", "github:aluxurywatch/aluxurywatch", "mcp"] }
   }
 }
 ```
@@ -41,7 +51,7 @@ Tools: `search_products`, `get_product`, `get_store_info`, `create_checkout_link
 ## SDK
 
 ```bash
-npm install aluxurywatch
+npm install github:aluxurywatch/aluxurywatch
 ```
 
 ```js
