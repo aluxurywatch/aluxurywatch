@@ -1,0 +1,19 @@
+{
+  "name": "aluxurywatch",
+  "version": "1.0.0",
+  "description": "Official CLI, JavaScript SDK and local MCP server for the AluxuryWatch store API: search the replica (not original) watch catalog, read options and prices in ILS, build a checkout link.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "types": "./src/index.d.ts",
+  "bin": { "aluxurywatch": "bin/cli.js" },
+  "files": ["src", "bin", "README.md", "AGENTS.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "homepage": "https://aluxurywatches.com/developers/cli",
+  "repository": { "type": "git", "url": "git+https://github.com/aluxurywatch/aluxurywatch.git" },
+  "bugs": { "url": "https://github.com/aluxurywatch/aluxurywatch/issues" },
+  "keywords": ["aluxurywatch", "aluxurywatches", "cli", "sdk", "mcp", "mcp-server", "model-context-protocol", "api-client", "replica-watches", "israel"],
+  "author": "AluxuryWatch <Support@AluxuryWatch.com> (https://aluxurywatches.com)",
+  "license": "MIT",
+  "mcpName": "com.aluxurywatches/store"
+}
